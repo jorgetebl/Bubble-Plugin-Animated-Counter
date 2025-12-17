@@ -1,0 +1,168 @@
+{
+    "add_hover_pressed": false,
+    "add_is_visible": true,
+    "can_fit_height": true,
+    "can_fit_width": true,
+    "category": "visual elements",
+    "default_dim": {
+        "height": 80,
+        "width": 200
+    },
+    "display": "Animated Counter",
+    "events": {
+        "AAL": {
+            "caption": "On animation start",
+            "doc": "Triggered when counter animation starts",
+            "name": "on_animation_start"
+        },
+        "AAM": {
+            "caption": "On animation complete",
+            "doc": "Triggered when counter animation completes",
+            "name": "on_animation_complete"
+        }
+    },
+    "fields": {
+        "AAD": {
+            "caption": "Target Number",
+            "default_val": 1000,
+            "doc": "The number to count up to",
+            "editor": "DynamicValue",
+            "name": "target_number",
+            "rank": 0,
+            "value": "number"
+        },
+        "AAE": {
+            "caption": "Start Number",
+            "default_val": 0,
+            "doc": "The number to start counting from",
+            "editor": "DynamicValue",
+            "name": "start_number",
+            "optional": true,
+            "rank": 1,
+            "value": "number"
+        },
+        "AAF": {
+            "caption": "Duration (ms)",
+            "default_val": 2000,
+            "doc": "Duration of the animation in milliseconds",
+            "editor": "DynamicValue",
+            "name": "duration",
+            "optional": true,
+            "rank": 2,
+            "value": "number"
+        },
+        "AAG": {
+            "caption": "Prefix",
+            "default_val": "",
+            "doc": "Text before the number (e.g., $)",
+            "editor": "DynamicValue",
+            "name": "prefix",
+            "optional": true,
+            "rank": 3,
+            "value": "text"
+        },
+        "AAH": {
+            "caption": "Suffix",
+            "default_val": "",
+            "doc": "Text after the number (e.g., %)",
+            "editor": "DynamicValue",
+            "name": "suffix",
+            "optional": true,
+            "rank": 4,
+            "value": "text"
+        },
+        "AAI": {
+            "caption": "Decimal Places",
+            "default_val": 0,
+            "doc": "Number of decimal places to show",
+            "editor": "DynamicValue",
+            "name": "decimal_places",
+            "optional": true,
+            "rank": 5,
+            "value": "number"
+        },
+        "AAJ": {
+            "caption": "Use Separator",
+            "default_val": true,
+            "doc": "Use thousands separator (comma)",
+            "editor": "DynamicValue",
+            "name": "use_separator",
+            "optional": true,
+            "rank": 6,
+            "value": "boolean"
+        },
+        "AAK": {
+            "caption": "Animate on Load",
+            "default_val": true,
+            "doc": "Start animation when element becomes visible",
+            "editor": "DynamicValue",
+            "name": "animate_on_load",
+            "optional": true,
+            "rank": 7,
+            "value": "boolean"
+        },
+        "AAO": {
+            "caption": "Font Size",
+            "default_val": 48,
+            "doc": "Size of the counter text",
+            "editor": "DynamicValue",
+            "name": "font_size",
+            "optional": true,
+            "rank": 8,
+            "value": "number"
+        },
+        "AAP": {
+            "caption": "Text Color",
+            "default_val": "rgba(17,24,39,1)",
+            "doc": "Color of the counter text",
+            "editor": "Color",
+            "in_style": true,
+            "name": "text_color",
+            "optional": true,
+            "rank": 9
+        },
+        "AAQ": {
+            "caption": "Easing",
+            "default_val": "easeOutExpo",
+            "doc": "Animation easing function",
+            "editor": "Dropdown",
+            "name": "easing",
+            "optional": true,
+            "options": "linear, easeOutExpo, easeInOutQuad, easeOutBounce",
+            "rank": 10
+        }
+    },
+    "icon": "ion-stats-bars",
+    "platform_type": "web",
+    "property_applications": {
+        "Background": true,
+        "Border": true,
+        "BoxShadow": true,
+        "Font": true,
+        "MinWidth": true,
+        "Padding": true,
+        "resizable": true
+    },
+    "states": {
+        "AAS": {
+            "caption": "Current Value",
+            "doc": "Current displayed value",
+            "initialization_code": {
+                "fn": "function(properties, context) {\nreturn properties.start_number || 0;\n}"
+            },
+            "name": "current_value",
+            "value": "number"
+        },
+        "AAT": {
+            "caption": "Is Animating",
+            "doc": "Whether the counter is currently animating",
+            "initialization_code": {
+                "fn": "function(properties, context) {\nreturn false;\n}"
+            },
+            "name": "is_animating",
+            "value": "boolean"
+        }
+    }
+}
+
+
